@@ -1,0 +1,21 @@
+---
+- name: Deploy Nginx using Ansible
+  hosts: local
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Pull Nginx Docker image
+      community.docker.docker_image:
+        name: nginx
+        tag: latest
+        source: pull
+
+    - name: Start AutoOps Nginx container
+      community.docker.docker_container:
+        name: autoops-ansible-web
+        image: nginx:latest
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "8081:80"

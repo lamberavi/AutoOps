@@ -1,0 +1,9 @@
+services:
+  nagios:
+    image: jasonrivers/nagios:latest
+    container_name: autoops-nagios
+    ports:
+      - "8082:80"
+    volumes:
+      - ./config:/opt/nagios/etc/monitor:ro
+    restart: unless-stopped
